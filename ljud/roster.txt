@@ -1,0 +1,30 @@
+Följ spåret över stocken!
+Följ spåret över stenen!
+Följ spåret över granen!
+Följ spåret över stubben!
+Följ spåret bakom stocken!
+Följ spåret bakom stenen!
+Följ spåret bakom granen!
+Följ spåret bakom stubben!
+Följ spåret förbi stocken!
+Följ spåret förbi stenen!
+Följ spåret förbi granen!
+Följ spåret förbi stubben!
+Rätt! Spåret gick över stocken.
+Rätt! Spåret gick över stenen.
+Rätt! Spåret gick över granen.
+Rätt! Spåret gick över stubben.
+Rätt! Spåret gick bakom stocken.
+Rätt! Spåret gick bakom stenen.
+Rätt! Spåret gick bakom granen.
+Rätt! Spåret gick bakom stubben.
+Rätt! Spåret gick förbi stocken.
+Rätt! Spåret gick förbi stenen.
+Rätt! Spåret gick förbi granen.
+Rätt! Spåret gick förbi stubben.
+Här tar spåret slut.
+Nu går vi igen!
+Du hittade alla spåren!
+Titta, det andra spåret går förbi stubben!
+# tillagda när talsyntesen togs bort
+Leka i snön!

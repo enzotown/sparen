@@ -1,0 +1,14 @@
+{
+  "name": "Spåren i snön — följ rätt spår",
+  "short_name": "Spåren",
+  "description": "Lyssna på lägesordet och följ rätt spår i snön fram till djuret. Spel för barn 4–7 år.",
+  "start_url": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#c9e2f3",
+  "theme_color": "#c9e2f3",
+  "icons": [
+    { "src": "icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
