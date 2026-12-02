@@ -719,7 +719,7 @@ function drawKotten() {
 
 /* ---------------- HUD ---------------- */
 function drawTassRad() {
-  const r = 10 * U, y = 26 * U, x0 = 22 * U;
+  const r = 10 * U, y = 26 * U, x0 = Math.max(22 * U, 84 + r);   // till höger om Kottens hörn (80 × 80)
   for (let i = 0; i < ANTAL; i++) {
     const x = x0 + i * r * 3.1;
     const färdig = i < G.n || (G.screen === 'solved' && i === G.n);
