@@ -4,6 +4,9 @@
    vänder tillbaka. Ingen timer, inga minuspoäng — bara spår, djur och en stjärna. */
 'use strict';
 
+// Skolappar's snippet (kotten.js from skolappar.org) counts rounds for class mode; nothing else is sent.
+const report = (name, value) => window.skolappar?.event(name, value);
+
 const cv = document.getElementById('c');
 const ctx = cv.getContext('2d');
 const live = document.getElementById('sr');
@@ -59,6 +62,7 @@ const G = {
   hintT: 0, idle: 0, idleSaid: 0,
   flakes: [], sparks: [], friPrints: [], friDjur: [],
   stars: 0, games: 0, confetti: [],
+  miss: false, firstTry: 0, // for Skolappar's round report
   wave: 0, dj: 0
 };
 
@@ -237,6 +241,7 @@ function nyRunda(tyst) {
   G.p[ratt] = spårKurva(ratt);
   G.p[fel] = spårKurva(fel);
   G.walk = null;
+  G.miss = false;
   G.hintT = 0;
   G.idle = 0; G.idleSaid = 0;
   G.dj = 0;
@@ -265,10 +270,12 @@ function byggSnö() {
 function startSpel(första) {
   audio();
   G.n = 0; G.done = []; G.stars = 0; G.solvedT = 0; G.klarT = 0;
+  G.firstTry = 0;
   G.sparks = []; G.confetti = [];
   G.friPrints = []; G.friDjur = [];
   G.screen = 'spel';
   nyRunda();
+  report('round_start');
   if (!första) say('Nu går vi igen!', true);
 }
 
@@ -320,6 +327,7 @@ function klart() {
   G.screen = 'solved';
   G.solvedT = 0;
   G.stars += 1;
+  if (!G.miss) G.firstTry += 1;
   G.done.push({ mark: G.runda.mark, ratt: G.runda.ratt });
   sfx.right();
   const s = 'Rätt! Spåret gick ' + ORD[G.runda.ratt] + ' ' + MARK[G.runda.mark].namn + '.';
@@ -364,6 +372,8 @@ function update(dt) {
           w.pause = 0.75;
           w.dir = -1;
           sfx.wrong();
+          G.miss = true;
+          report('hint');
           say('Här tar spåret slut.', true);
         }
       }
@@ -382,6 +392,7 @@ function update(dt) {
         G.screen = 'klar'; G.klarT = 0; G.games += 1;
         try { localStorage.setItem('sparen-klara', String(G.games)); } catch (e) { }
         sfx.win();
+        report('round_done', Math.round(100 * G.firstTry / ANTAL));
         say('Du hittade alla spåren!', true);
         for (let i = 0; i < 70; i++) G.confetti.push({
           x: Math.random() * W, y: -20 - Math.random() * 140,
